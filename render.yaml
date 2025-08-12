@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: youtube-clone-invidious
+    name: youtubemitemitaiyone
     env: node
     plan: free
     buildCommand: npm ci && cd client && npm ci && npm run build && cd ..
