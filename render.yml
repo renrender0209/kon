@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: youtube-clone-invidious
+    env: node
+    plan: free
+    buildCommand: npm ci && cd client && npm ci && npm run build && cd ..
+    startCommand: node server/index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NPM_CONFIG_PRODUCTION
+        value: false
+    healthCheckPath: /api/search?q=test
+    domains:
+      - youtube-clone-invidious.onrender.com
